@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="build" content="2026-12-03.1">
+  <meta name="theme-color" content="#080d18">
+  <title>IRON ORPHANS OS</title>
+  <link rel="stylesheet" href="style.css?v=2026-12-03.1">
+  <script defer src="script.js?v=2026-12-03.1"></script>
+</head>
+<body>
+  <div id="boot" class="boot-screen">
+    <div class="boot-mark">IO<span>OS</span></div>
+    <div class="boot-kicker">MOBILE SUIT SYSTEMS / INITIALIZING</div>
+    <div class="boot-line"><i></i></div>
+    <div id="boot-status">Starting core services…</div>
+    <button id="boot-enter" class="primary hidden">Enter system</button>
+  </div>
+
+  <main id="desktop" class="desktop hidden">
+    <div class="wallpaper-grid"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">IO</span><span>IRON ORPHANS <small>OPERATING SYSTEM</small></span></div>
+      <div class="top-status"><span class="status-dot"></span> SYSTEM ONLINE <span class="top-divider">/</span><span id="top-date">--</span></div>
+      <button class="icon-button" id="quick-settings" title="Settings">⚙</button>
+    </header>
+
+    <section class="dashboard">
+      <div class="hero-panel panel">
+        <div class="panel-label"><span>01 / COMMAND DECK</span><span class="live-tag">LIVE</span></div>
+        <div class="hero-copy">
+          <p class="eyebrow">Tekkadan // Independent system</p>
+          <h1>STAY<br><em>STEEL.</em></h1>
+          <p class="hero-sub">A cockpit-inspired workspace for your everyday missions.</p>
+          <button class="primary" data-open="apps">OPEN APPLICATIONS <span>↗</span></button>
+        </div>
+        <div class="mecha-art" aria-label="Abstract original mecha silhouette">
+          <div class="mecha-halo"></div><div class="mecha-head"></div><div class="mecha-body"></div>
+          <div class="mecha-shoulder left"></div><div class="mecha-shoulder right"></div>
+          <div class="mecha-leg left"></div><div class="mecha-leg right"></div>
+          <div class="mecha-eye"></div>
+        </div>
+        <div class="hero-footer"><span>FIELD UNIT / 001</span><span>ORIGINAL MECHA DISPLAY</span></div>
+      </div>
+
+      <div class="side-stack">
+        <div class="panel clock-panel">
+          <div class="panel-label">LOCAL TIME <span>CHRONO</span></div>
+          <div id="clock" class="clock">00:00</div><div id="date" class="date">Loading date…</div>
+          <div class="clock-rule"><span></span></div><div class="clock-foot">MISSION TIME / LOCAL</div>
+        </div>
+        <div class="panel radar-panel">
+          <div class="panel-label">TACTICAL SCAN <span class="live-tag">ACTIVE</span></div>
+          <div class="radar"><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-cross"></div><div class="radar-sweep"></div><i class="blip b1"></i><i class="blip b2"></i><i class="blip b3"></i></div>
+          <div class="radar-foot"><span>SECTOR 07</span><span>SCAN: SIMULATED</span></div>
+        </div>
+      </div>
+
+      <div class="panel telemetry-panel">
+        <div class="panel-label">SYSTEM TELEMETRY <span>LOCAL BROWSER</span></div>
+        <div class="telemetry-grid">
+          <div><span class="metric-name">PLATFORM</span><strong id="platform">Browser</strong><small>Environment</small></div>
+          <div><span class="metric-name">DISPLAY</span><strong id="resolution">—</strong><small>Current viewport</small></div>
+          <div><span class="metric-name">MEMORY</span><strong id="memory">Unavailable</strong><small>Browser-reported, if supported</small></div>
+          <div><span class="metric-name">BUILD</span><strong>2026.12.03</strong><small>Static release</small></div>
+        </div>
+      </div>
+      <div class="panel launch-panel">
+        <div class="panel-label">QUICK LAUNCH <span>SELECT A MODULE</span></div>
+        <div class="launch-grid">
+          <button class="app-tile" data-open="files"><span class="tile-icon">▤</span><b>File Deck</b><small>Open local files</small></button>
+          <button class="app-tile" data-open="notes"><span class="tile-icon">✎</span><b>Text Editor</b><small>Create & save</small></button>
+          <button class="app-tile" data-open="calculator"><span class="tile-icon">＋</span><b>Calculator</b><small>Quick calculations</small></button>
+          <button class="app-tile" data-open="media"><span class="tile-icon">▷</span><b>Media Bay</b><small>Audio & video</small></button>
+          <button class="app-tile" data-open="games"><span class="tile-icon">◇</span><b>Game Dock</b><small>Web game links</small></button>
+          <button class="app-tile" data-open="settings"><span class="tile-icon">⚙</span><b>Appearance</b><small>Personalize OS</small></button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="taskbar">
+      <button class="start-button" id="start-button"><span class="brand-mark">IO</span><span>START</span></button>
+      <div class="task-items" id="task-items"></div>
+      <div class="task-right"><span class="task-indicator">● ONLINE</span><span id="task-clock">00:00</span></div>
+    </nav>
+    <div id="start-menu" class="start-menu hidden">
+      <div class="start-heading">MISSION CONTROL <small>APPLICATIONS</small></div>
+      <div class="start-list">
+        <button data-open="files">▤ <span>File Deck</span></button><button data-open="notes">✎ <span>Text Editor</span></button>
+        <button data-open="calculator">＋ <span>Calculator</span></button><button data-open="images">▧ <span>Image Viewer</span></button>
+        <button data-open="media">▷ <span>Media Bay</span></button><button data-open="pdf">▣ <span>PDF Reader</span></button>
+        <button data-open="games">◇ <span>Game Dock</span></button><button data-open="settings">⚙ <span>Appearance</span></button>
+      </div>
+    </div>
+    <div id="windows"></div>
+    <input id="file-input" type="file" multiple hidden>
+  </main>
+</body>
+</html>
